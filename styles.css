@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
-
 :root {
   --pink-bg: #FFF0F5;
   --light-pink: #FFE1EC;
@@ -7,8 +5,8 @@
   --dark-pink: #D6336C;
   --white: #FFFFFF;
   --text: #783B54;
-  --heading: "Playfair Display", serif;
-  --body: "DM Sans", sans-serif;
+  --heading: "Playfair Display", Georgia, serif;
+  --body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 
 * {
@@ -33,7 +31,8 @@ button {
   color: inherit;
 }
 
-button:focus-visible {
+button:focus-visible,
+input:focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 3px;
 }
@@ -42,11 +41,15 @@ h1, h2, h3, h4 {
   font-family: var(--heading);
 }
 
+.hidden {
+  display: none !important;
+}
+
 .birthday-app {
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
-  padding: 36px 20px 48px;
+  padding: 40px 20px 52px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -65,6 +68,27 @@ h1, h2, h3, h4 {
   display: flex;
   justify-content: center;
   align-items: center;
+}
+
+.stage {
+  display: none;
+  width: 100%;
+  animation: stageEnter 0.5s ease both;
+}
+
+.stage.active {
+  display: block;
+}
+
+@keyframes stageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 /* Floating Ambient Decorations */
@@ -119,7 +143,7 @@ h1, h2, h3, h4 {
   }
 }
 
-/* Stylish Birthday Songs Player Bar (Top Corner) */
+/* Stylish Birthday Songs Player Bar */
 .music-player-bar {
   position: fixed;
   top: 18px;
@@ -167,8 +191,9 @@ h1, h2, h3, h4 {
 .music-next-btn {
   display: grid;
   place-items: center;
-  padding: 10px 13px 10px 8px;
+  padding: 10px 14px 10px 10px;
   border-left: 1px solid rgba(255, 92, 145, 0.2);
+  font-size: 13px;
   transition: opacity 0.2s ease;
 }
 
@@ -210,6 +235,7 @@ h1, h2, h3, h4 {
 /* Shared Glassmorphic Cards & Buttons */
 .glass-card {
   width: 100%;
+  margin: auto;
   background: rgba(255, 255, 255, 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -260,10 +286,6 @@ h1, h2, h3, h4 {
   filter: brightness(1.03);
 }
 
-.primary-button:active {
-  transform: translateY(0);
-}
-
 .secondary-button {
   display: inline-flex;
   align-items: center;
@@ -302,28 +324,34 @@ h1, h2, h3, h4 {
 
 .back-button:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 22px rgba(184, 76, 118, 0.14);
 }
 
 /* =========================================================
-   STAGE 1: BIRTHDAY LOCK SCREEN
+   STAGE 1: TEXT PASSWORD LOCK
    ========================================================= */
 .lock-card {
-  max-width: 420px;
-  padding: 36px 30px 32px;
+  max-width: 460px;
+  padding: 38px 30px 34px;
 }
 
 .lock-icon-wrap {
-  width: 54px;
-  height: 54px;
+  width: 56px;
+  height: 56px;
   margin: 0 auto 14px;
   border-radius: 18px;
   background: linear-gradient(135deg, #FFE1EC, #FFF5F8);
   border: 1px solid rgba(255, 92, 145, 0.2);
   display: grid;
   place-items: center;
-  color: var(--primary);
+  font-size: 26px;
   box-shadow: 0 8px 20px rgba(255, 92, 145, 0.15);
+  animation: gentleWiggle 3.5s ease-in-out infinite;
+}
+
+@keyframes gentleWiggle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  75% { transform: rotate(5deg); }
 }
 
 .lock-title {
@@ -343,54 +371,13 @@ h1, h2, h3, h4 {
 
 .lock-hint-pill {
   display: inline-block;
-  margin-top: 8px;
+  margin-top: 10px;
   font-size: 12px;
   color: var(--dark-pink);
   background: var(--light-pink);
-  padding: 4px 12px;
+  padding: 5px 14px;
   border-radius: 999px;
   font-weight: 600;
-}
-
-.pin-slots {
-  display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin: 24px 0 12px;
-}
-
-.pin-slot {
-  width: 54px;
-  height: 56px;
-  border-radius: 16px;
-  background: #FFFFFF;
-  border: 2px solid #F7CEDD;
-  display: grid;
-  place-items: center;
-  box-shadow: inset 0 2px 6px rgba(184, 76, 118, 0.05);
-  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.pin-slot.filled {
-  border-color: var(--primary);
-  box-shadow: 0 6px 16px rgba(255, 92, 145, 0.16);
-}
-
-.pin-slot.error {
-  border-color: #E0315A;
-  background: #FFF0F3;
-}
-
-.pin-dot {
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, #FF80AA, #D6336C);
-  box-shadow: 0 2px 8px rgba(214, 51, 108, 0.35);
-}
-
-.lock-text-card {
-  max-width: 460px;
 }
 
 .dob-form {
@@ -417,12 +404,21 @@ h1, h2, h3, h4 {
 .dob-input-wrap.error {
   border-color: #E0315A;
   background: #FFF0F3;
+  animation: shakeError 0.42s ease;
 }
 
 .dob-input-wrap.success {
   border-color: #2E9E6B;
   background: #F2FFF8;
   box-shadow: 0 10px 28px rgba(46, 158, 107, 0.18);
+}
+
+@keyframes shakeError {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-9px); }
+  40% { transform: translateX(9px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
 }
 
 .dob-input {
@@ -454,7 +450,8 @@ h1, h2, h3, h4 {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  transition: background 0.15s ease;
+  font-size: 13px;
+  font-weight: 700;
 }
 
 .dob-clear-btn:hover {
@@ -480,57 +477,6 @@ h1, h2, h3, h4 {
   font-size: 15px;
 }
 
-.keypad-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  max-width: 288px;
-  margin: 0 auto 14px;
-}
-
-.keypad-btn {
-  height: 54px;
-  border-radius: 16px;
-  background: #FFFFFF;
-  border: 1.5px solid #FADCE7;
-  font-size: 20px;
-  font-weight: 600;
-  color: var(--text);
-  display: grid;
-  place-items: center;
-  box-shadow: 0 4px 12px rgba(184, 76, 118, 0.08);
-  transition: transform 0.15s ease, background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.keypad-btn:hover {
-  background: #FFF5F8;
-  border-color: var(--primary);
-  color: var(--dark-pink);
-  transform: translateY(-2px);
-}
-
-.keypad-btn:active {
-  transform: scale(0.95);
-  background: var(--primary);
-  color: #FFFFFF;
-}
-
-.keypad-btn.utility {
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.6px;
-  color: var(--dark-pink);
-  background: #FFF7FA;
-}
-
-.keypad-enter-btn {
-  width: 100%;
-  max-width: 288px;
-  height: 52px;
-  border-radius: 18px;
-  font-size: 15px;
-}
-
 /* =========================================================
    STAGE 2: HAPPY BIRTHDAY DASHBOARD
    ========================================================= */
@@ -546,7 +492,7 @@ h1, h2, h3, h4 {
   margin-bottom: 12px;
 }
 
-.dashboard-title span {
+.dashboard-title .highlight-name {
   display: block;
   background: linear-gradient(135deg, #FF5C91, #D6336C);
   -webkit-background-clip: text;
@@ -590,8 +536,7 @@ h1, h2, h3, h4 {
 }
 
 .dash-flip-card:hover .dash-flip-inner,
-.dash-flip-card:focus-visible .dash-flip-inner,
-.dash-flip-card.flipped .dash-flip-inner {
+.dash-flip-card:focus-visible .dash-flip-inner {
   transform: rotateY(180deg);
 }
 
@@ -631,6 +576,7 @@ h1, h2, h3, h4 {
   color: var(--dark-pink);
   display: grid;
   place-items: center;
+  font-size: 24px;
   margin-bottom: 14px;
 }
 
@@ -684,7 +630,7 @@ h1, h2, h3, h4 {
   margin: 0 auto;
   text-align: center;
   padding: 28px 24px 36px;
-  background: rgba(255, 255, 255, 0.84);
+  background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(16px);
   border: 1.5px solid rgba(255, 255, 255, 0.95);
   border-radius: 30px;
@@ -710,12 +656,10 @@ h1, h2, h3, h4 {
   border: 1px solid rgba(255, 92, 145, 0.22);
   font-size: 13px;
   font-weight: 600;
-  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .slideshow-btn:hover {
   background: var(--light-pink);
-  transform: translateY(-1px);
 }
 
 .section-heading {
@@ -763,6 +707,12 @@ h1, h2, h3, h4 {
   border: 1px solid #FADCE7;
   box-shadow: 0 12px 36px #b84c761f;
   user-select: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.memory-slide.is-transitioning {
+  opacity: 0.35;
+  transform: scale(0.97);
 }
 
 .memory-image-wrap {
@@ -820,7 +770,7 @@ h1, h2, h3, h4 {
 .memory-slide .memory-note {
   margin-top: 6px;
   font-size: 13.5px;
-  opacity: 0.75;
+  opacity: 0.78;
   line-height: 1.45;
 }
 
@@ -833,6 +783,8 @@ h1, h2, h3, h4 {
   border-radius: 50%;
   background: white;
   color: var(--dark-pink);
+  font-size: 26px;
+  line-height: 1;
   border: 1px solid #FADCE7;
   box-shadow: 0 6px 18px rgba(184, 76, 118, 0.12);
   transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
@@ -849,6 +801,20 @@ h1, h2, h3, h4 {
   justify-content: center;
   gap: 9px;
   margin: 20px 0 14px;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e9b6c8;
+  transition: width 0.25s ease, background 0.25s ease;
+}
+
+.dot.active {
+  width: 26px;
+  border-radius: 20px;
+  background: var(--primary);
 }
 
 .carousel-thumbnails {
@@ -890,20 +856,6 @@ h1, h2, h3, h4 {
   border-color: var(--primary);
   transform: scale(1.08);
   box-shadow: 0 6px 16px rgba(255, 92, 145, 0.3);
-}
-
-.dot {
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #e9b6c8;
-  transition: width 0.25s ease, background 0.25s ease;
-}
-
-.dot.active {
-  width: 26px;
-  border-radius: 20px;
-  background: var(--primary);
 }
 
 .image-counter {
@@ -976,9 +928,9 @@ h1, h2, h3, h4 {
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.16);
   color: white;
+  font-size: 22px;
   display: grid;
   place-items: center;
-  transition: background 0.2s ease;
 }
 
 .lightbox-close:hover {
@@ -1157,6 +1109,12 @@ h1, h2, h3, h4 {
   box-shadow: 0 12px 32px rgba(184, 76, 118, 0.1);
 }
 
+.envelope-desc {
+  margin-bottom: 20px;
+  font-size: 15px;
+  opacity: 0.88;
+}
+
 .envelope-graphic {
   width: 96px;
   height: 70px;
@@ -1164,10 +1122,15 @@ h1, h2, h3, h4 {
   background: linear-gradient(135deg, #FFF5F8, #FFE1EC);
   border: 2px solid #F7BDD2;
   border-radius: 14px;
-  position: relative;
   display: grid;
   place-items: center;
   box-shadow: 0 10px 24px rgba(255, 92, 145, 0.16);
+  animation: bobFloat 2.6s ease-in-out infinite;
+}
+
+@keyframes bobFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
 }
 
 .wax-seal {
@@ -1178,6 +1141,7 @@ h1, h2, h3, h4 {
   color: #FFFFFF;
   display: grid;
   place-items: center;
+  font-size: 15px;
   box-shadow: 0 4px 12px rgba(214, 51, 108, 0.35);
 }
 
@@ -1197,7 +1161,6 @@ h1, h2, h3, h4 {
   padding: 30px 28px;
   min-height: 290px;
   box-shadow: 0 14px 36px rgba(184, 76, 118, 0.1);
-  position: relative;
 }
 
 .letter-text {
@@ -1261,6 +1224,18 @@ h1, h2, h3, h4 {
   align-items: center;
   justify-content: flex-end;
   padding-bottom: 10px;
+  animation: bobFloat 2.2s ease-in-out infinite;
+  transition: transform 0.25s ease;
+}
+
+.gift-box-btn:hover {
+  transform: scale(1.07);
+}
+
+.gift-tap-hint {
+  margin-top: 18px;
+  font-size: 14.5px;
+  opacity: 0.85;
 }
 
 .gift-lid {
@@ -1336,6 +1311,18 @@ h1, h2, h3, h4 {
   box-shadow: 0 16px 40px rgba(184, 76, 118, 0.14);
 }
 
+.gift-sparkles-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #FF5C91;
+}
+
+.gift-reveal-title {
+  color: #D6336C;
+  margin-top: 6px;
+  font-size: 23px;
+}
+
 .gift-illustration {
   width: 120px;
   height: 120px;
@@ -1344,13 +1331,10 @@ h1, h2, h3, h4 {
   place-items: center;
 }
 
-.gift-photo {
-  width: 160px;
-  height: 160px;
-  object-fit: cover;
-  border-radius: 18px;
-  margin: 12px auto 14px;
-  box-shadow: 0 10px 24px rgba(184, 76, 118, 0.18);
+.gift-quote {
+  font-size: 14.5px;
+  font-style: italic;
+  line-height: 1.5;
 }
 
 .gift-signoff {
@@ -1414,6 +1398,12 @@ h1, h2, h3, h4 {
   box-shadow: 0 0 16px rgba(255, 190, 70, 0.85), 0 0 28px rgba(255, 92, 145, 0.4);
   margin-bottom: 3px;
   transform-origin: bottom center;
+  animation: flicker 0.9s ease-in-out infinite;
+}
+
+@keyframes flicker {
+  0%, 100% { transform: scale(1) rotate(-3deg); }
+  50% { transform: scale(1.12) rotate(3deg); }
 }
 
 .smoke-puff {
@@ -1422,6 +1412,12 @@ h1, h2, h3, h4 {
   border-radius: 50%;
   background: rgba(180, 150, 165, 0.45);
   margin-bottom: 10px;
+  animation: smokeRise 1s ease-out forwards;
+}
+
+@keyframes smokeRise {
+  0% { opacity: 0.85; transform: translateY(0) scale(0.7); }
+  100% { opacity: 0; transform: translateY(-26px) scale(1.8); }
 }
 
 .wick {
@@ -1507,6 +1503,24 @@ h1, h2, h3, h4 {
   display: flex;
   flex-direction: column;
   align-items: center;
+  animation: riseBalloon ease-out forwards;
+}
+
+@keyframes riseBalloon {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-130vh) translateX(var(--balloon-sway, 16px));
+    opacity: 0;
+  }
 }
 
 .balloon-body {
@@ -1539,7 +1553,7 @@ h1, h2, h3, h4 {
 
 @media (max-width: 600px) {
   .birthday-app {
-    padding: 58px 12px 32px;
+    padding: 62px 12px 32px;
   }
 
   .glass-card,
@@ -1562,15 +1576,6 @@ h1, h2, h3, h4 {
     max-width: 130px;
   }
 
-  .memory-slide img {
-    height: 310px;
-  }
-
-  .thumb-btn {
-    width: 38px;
-    height: 38px;
-  }
-
   .carousel {
     gap: 8px;
   }
@@ -1578,10 +1583,20 @@ h1, h2, h3, h4 {
   .carousel-arrow {
     width: 36px;
     height: 36px;
+    font-size: 22px;
   }
 
   .memory-slide {
     padding: 10px 10px 14px;
+  }
+
+  .memory-slide img {
+    height: 310px;
+  }
+
+  .thumb-btn {
+    width: 38px;
+    height: 38px;
   }
 
   .section-heading {

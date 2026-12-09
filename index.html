@@ -1,12 +1,459 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Birthday Surprise ✨</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <main class="birthday-app">
+      <!-- Floating Background Decorations -->
+      <div id="floating-decorations" class="floating-decorations" aria-hidden="true"></div>
+
+      <!-- Rising Balloons Overlay (Stage 7) -->
+      <div id="balloons-layer" class="balloons-layer" aria-hidden="true"></div>
+
+      <!-- Top-Right Birthday Songs Player -->
+      <div id="music-player-bar" class="music-player-bar">
+        <button
+          type="button"
+          id="music-toggle-btn"
+          class="music-toggle-btn"
+          aria-label="Play birthday songs"
+          aria-pressed="false"
+        >
+          <span id="music-icon-muted" class="music-icon-slot">🔇</span>
+          <span id="music-bars" class="music-bars hidden" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </span>
+          <span aria-hidden="true">🎵</span>
+          <span id="music-track-label" class="music-track-label">Play Birthday Songs</span>
+        </button>
+        <button
+          type="button"
+          id="music-next-btn"
+          class="music-next-btn"
+          aria-label="Next birthday song"
+          title="Next Birthday Song"
+        >
+          ⏭
+        </button>
+      </div>
+
+      <div class="stage-container">
+        <!-- STAGE 1: BIRTHDAY PASSWORD LOCK -->
+        <section
+          id="stage-lock"
+          class="stage active glass-card lock-card lock-text-card"
+          aria-label="Birthday Password Lock"
+        >
+          <div class="pill-badge" id="lock-sender-badge"></div>
+
+          <div id="lock-icon-wrap" class="lock-icon-wrap" aria-hidden="true">🎂</div>
+
+          <h1 class="lock-title">BIRTHDAY SURPRISE</h1>
+          <p class="lock-subtitle">
+            Type her special date of birth below to unlock her birthday celebration.
+          </p>
+
+          <button type="button" id="lock-hint-btn" class="lock-hint-pill">
+            Need a hint? ✨
+          </button>
+
+          <form id="dob-form" class="dob-form" novalidate>
+            <div id="dob-input-wrap" class="dob-input-wrap">
+              <input
+                type="text"
+                id="dob-input"
+                class="dob-input"
+                placeholder="Type date of birth (e.g. 9 December)"
+                aria-label="Enter her date of birth to unlock"
+                autocomplete="off"
+              />
+              <button
+                type="button"
+                id="dob-clear-btn"
+                class="dob-clear-btn hidden"
+                aria-label="Clear input"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div id="lock-status-msg" class="lock-error-msg" role="status" aria-live="polite"></div>
+
+            <button type="submit" id="dob-submit-btn" class="primary-button dob-submit-btn">
+              🔓 Unlock Celebration ✨
+            </button>
+          </form>
+        </section>
+
+        <!-- STAGE 2: HAPPY BIRTHDAY DASHBOARD -->
+        <section
+          id="stage-dashboard"
+          class="stage glass-card dashboard-card"
+          aria-label="Happy Birthday Dashboard"
+        >
+          <div class="pill-badge" id="dashboard-badge"></div>
+
+          <h1 class="dashboard-title">
+            🎉 <span id="dashboard-greeting">HAPPY BIRTHDAY</span>
+            <span id="dashboard-name" class="highlight-name">MOM! 💫</span>
+          </h1>
+
+          <p id="dashboard-quote" class="dashboard-quote"></p>
+
+          <div id="dashboard-cards-grid" class="dashboard-cards-grid"></div>
+
+          <button type="button" id="dashboard-explore-btn" class="primary-button">
+            Explore Photo Memories →
+          </button>
+        </section>
+
+        <!-- STAGE 3: FAMILY MEMORIES CAROUSEL -->
+        <section
+          id="stage-memories"
+          class="stage memory-section"
+          aria-label="Beautiful Memories Carousel"
+        >
+          <div class="memory-topbar">
+            <button type="button" id="memories-back-btn" class="back-button">
+              ← Back
+            </button>
+
+            <button
+              type="button"
+              id="slideshow-toggle-btn"
+              class="slideshow-btn"
+              aria-pressed="true"
+            >
+              ⏸ Pause Slideshow
+            </button>
+          </div>
+
+          <div class="section-heading">
+            <span>✿ PRECIOUS FAMILY MEMORIES ✿</span>
+            <h1>Moments With The Kids</h1>
+            <p>Every smile, every hug, and every memory together. Tap any photo to zoom.</p>
+          </div>
+
+          <div id="carousel" class="carousel">
+            <button
+              type="button"
+              id="carousel-prev-btn"
+              class="carousel-arrow"
+              aria-label="Previous memory"
+            >
+              ‹
+            </button>
+
+            <div class="carousel-window">
+              <div id="memory-slide" class="memory-slide">
+                <div
+                  id="memory-image-wrap"
+                  class="memory-image-wrap"
+                  role="button"
+                  tabindex="0"
+                  aria-label="View memory in fullscreen"
+                >
+                  <img id="memory-img" src="images/memory-1.jpg" alt="Family memory" />
+                  <span class="zoom-badge">🔍 Zoom</span>
+                </div>
+
+                <h3 id="memory-caption"></h3>
+                <p id="memory-date" class="memory-date"></p>
+                <p id="memory-note" class="memory-note"></p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              id="carousel-next-btn"
+              class="carousel-arrow"
+              aria-label="Next memory"
+            >
+              ›
+            </button>
+          </div>
+
+          <div id="carousel-pagination" class="carousel-pagination" role="tablist"></div>
+          <div id="carousel-thumbnails" class="carousel-thumbnails" aria-label="Memory thumbnails"></div>
+          <p id="image-counter" class="image-counter"></p>
+
+          <div class="carousel-actions">
+            <button type="button" id="next-memory-btn" class="secondary-button">
+              Next Memory ✨
+            </button>
+            <button type="button" id="memories-continue-btn" class="primary-button">
+              Unlock Secret Voucher →
+            </button>
+          </div>
+        </section>
+
+        <!-- STAGE 4: SECRET SCRATCH VOUCHER -->
+        <section
+          id="stage-voucher"
+          class="stage glass-card voucher-card"
+          aria-label="The Secret Scratch Voucher"
+        >
+          <div class="pill-badge" id="voucher-badge">⚠️ OFFICIAL NOTICE</div>
+
+          <h1 class="voucher-title">THE SECRET SCRATCH VOUCHER</h1>
+          <p class="voucher-subtitle">
+            Scratch off the pink seal to unlock your surprise birthday reward!
+          </p>
+
+          <div class="scratch-wrapper">
+            <div id="scratch-underlay" class="scratch-underlay">
+              <div class="scratch-underlay-inner">
+                <span style="font-size: 22px; margin-bottom: 6px">✨</span>
+                <h3 id="voucher-reward-title"></h3>
+                <p id="voucher-reward-subtext"></p>
+              </div>
+            </div>
+
+            <canvas
+              id="scratch-canvas"
+              class="scratch-canvas"
+              width="390"
+              height="196"
+              aria-label="Scratchable pink voucher surface"
+            ></canvas>
+          </div>
+
+          <div class="scratch-meta">
+            <span id="scratch-progress-label">Scratched: 0% (45% to unlock)</span>
+            <button type="button" id="scratch-reset-btn" class="scratch-reset-link">
+              ↺ Reset
+            </button>
+          </div>
+
+          <div class="voucher-actions">
+            <button type="button" id="prohibited-btn" class="secondary-button">
+              I Don't Want To Give 🙅
+            </button>
+            <button type="button" id="voucher-continue-btn" class="primary-button">
+              Continue to Letter →
+            </button>
+          </div>
+        </section>
+
+        <!-- STAGE 5: A LETTER WRITTEN IN TIME -->
+        <section
+          id="stage-letter"
+          class="stage glass-card letter-card"
+          aria-label="A Letter Written In Time"
+        >
+          <div class="pill-badge">💌 Heartfelt Message</div>
+          <h1 class="letter-title">A LETTER WRITTEN IN TIME</h1>
+
+          <div id="envelope-box" class="envelope-box">
+            <div class="envelope-graphic">
+              <div class="wax-seal">❤</div>
+            </div>
+            <p class="envelope-desc">A sealed birthday letter has arrived for you...</p>
+            <button type="button" id="open-letter-btn" class="primary-button">
+              Open Letter 💌
+            </button>
+          </div>
+
+          <div id="letter-open-wrap" class="hidden">
+            <div class="letter-paper">
+              <p id="letter-typed-text" class="letter-text"></p>
+            </div>
+
+            <div class="letter-footer-actions">
+              <button type="button" id="letter-utility-btn" class="secondary-button">
+                Show Full Letter
+              </button>
+              <button type="button" id="letter-continue-btn" class="primary-button">
+                One More Surprise 🎁 →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- STAGE 6: ONE MORE SURPRISE -->
+        <section
+          id="stage-gift"
+          class="stage glass-card gift-card"
+          aria-label="One More Surprise Gift Box"
+        >
+          <div class="pill-badge">✨ EXCLUSIVE BONUS</div>
+          <h1 id="gift-heading" class="gift-title"></h1>
+
+          <div id="gift-wrapped-view" class="gift-stage-area">
+            <button
+              type="button"
+              id="gift-box-btn"
+              class="gift-box-btn"
+              aria-label="Tap the gift box to unwrap your special gift"
+            >
+              <div class="gift-lid">
+                <div class="gift-bow">
+                  <span></span>
+                  <span></span>
+                </div>
+              </div>
+              <div class="gift-body"></div>
+            </button>
+            <p class="gift-tap-hint">Tap the gift box to unwrap your special gift! ✨</p>
+          </div>
+
+          <div id="gift-unwrapped-view" class="hidden">
+            <div class="gift-reveal-panel">
+              <div class="gift-sparkles-label">✨ Special Birthday Gift ✨</div>
+              <h2 id="gift-title" class="gift-reveal-title"></h2>
+
+              <div class="gift-illustration">
+                <svg viewBox="0 0 120 120" width="115" height="115" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="roseBand" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#FF9EBB" />
+                      <stop offset="50%" stop-color="#FFD166" />
+                      <stop offset="100%" stop-color="#FF5C91" />
+                    </linearGradient>
+                    <linearGradient id="dialGlow" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#FFFFFF" />
+                      <stop offset="100%" stop-color="#FFF0F5" />
+                    </linearGradient>
+                  </defs>
+                  <rect x="44" y="8" width="32" height="28" rx="6" fill="url(#roseBand)" />
+                  <rect x="44" y="84" width="32" height="28" rx="6" fill="url(#roseBand)" />
+                  <rect x="44" y="18" width="32" height="4" fill="rgba(255,255,255,0.45)" />
+                  <rect x="44" y="98" width="32" height="4" fill="rgba(255,255,255,0.45)" />
+                  <rect x="87" y="55" width="7" height="10" rx="2" fill="#E8A838" />
+                  <circle cx="60" cy="60" r="30" fill="url(#roseBand)" />
+                  <circle cx="60" cy="60" r="24" fill="url(#dialGlow)" stroke="#FFD6E5" stroke-width="2" />
+                  <line x1="60" y1="60" x2="60" y2="45" stroke="#D6336C" stroke-width="3" stroke-linecap="round" />
+                  <line x1="60" y1="60" x2="72" y2="66" stroke="#FF5C91" stroke-width="2.5" stroke-linecap="round" />
+                  <circle cx="60" cy="60" r="3.5" fill="#D6336C" />
+                  <circle cx="22" cy="30" r="3" fill="#FF5C91" opacity="0.7" />
+                  <circle cx="98" cy="28" r="2.5" fill="#FFD166" opacity="0.9" />
+                  <circle cx="24" cy="90" r="2.5" fill="#FF80AA" opacity="0.7" />
+                </svg>
+              </div>
+
+              <p id="gift-quote" class="gift-quote"></p>
+            </div>
+
+            <div id="gift-signoff" class="gift-signoff"></div>
+
+            <button type="button" id="gift-continue-btn" class="primary-button">
+              Time For The Cake 🎂 →
+            </button>
+          </div>
+        </section>
+
+        <!-- STAGE 7: FINAL BIRTHDAY CELEBRATION -->
+        <section
+          id="stage-cake"
+          class="stage glass-card cake-card"
+          aria-label="Final Birthday Celebration"
+        >
+          <div class="pill-badge">🎂 CELEBRATION TIME</div>
+          <h1 id="cake-title" class="cake-title"></h1>
+          <p id="cake-subtitle" class="cake-subtitle">
+            Close your eyes, make a wish, and tap a candle (or the button below) to blow them out... ✨
+          </p>
+
+          <div class="cake-stage">
+            <div id="candles-row" class="candles-row"></div>
+            <div class="cake-top-tier"></div>
+            <div class="cake-bottom-tier"></div>
+            <div class="cake-platter"></div>
+          </div>
+
+          <div id="cake-wish-banner" class="cake-wish-banner hidden">
+            <h3>✨ Wish Granted! 🫶💖</h3>
+            <p id="cake-final-message"></p>
+          </div>
+
+          <div class="carousel-actions" style="margin-top: 14px">
+            <button type="button" id="cake-action-btn" class="primary-button">
+              ✨ Blow Out Candles 🕯️
+            </button>
+            <button type="button" id="cake-restart-btn" class="secondary-button">
+              ↺ Restart Experience
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Fullscreen Lightbox -->
+    <div
+      id="lightbox"
+      class="lightbox hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Fullscreen memory preview"
+    >
+      <button
+        type="button"
+        id="lightbox-close-btn"
+        class="lightbox-close"
+        aria-label="Close fullscreen view"
+      >
+        ✕
+      </button>
+
+      <div id="lightbox-content" class="lightbox-content">
+        <button
+          type="button"
+          id="lightbox-prev-btn"
+          class="carousel-arrow"
+          aria-label="Previous memory"
+        >
+          ‹
+        </button>
+        <img id="lightbox-img" src="" alt="" />
+        <button
+          type="button"
+          id="lightbox-next-btn"
+          class="carousel-arrow"
+          aria-label="Next memory"
+        >
+          ›
+        </button>
+      </div>
+
+      <div id="lightbox-caption" class="lightbox-caption">
+        <h4 id="lightbox-title"></h4>
+        <p id="lightbox-date"></p>
+      </div>
+    </div>
+
+    <!-- Action Prohibited Modal (Stage 4) -->
+    <div id="prohibited-modal-backdrop" class="prohibited-modal-backdrop hidden">
+      <div
+        class="prohibited-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Action Prohibited"
+      >
+        <div style="font-size: 38px; margin-bottom: 8px">😠 🐱</div>
+        <h2 style="color: #d6336c; margin-bottom: 8px">ACTION PROHIBITED!</h2>
+        <p style="font-size: 14px">
+          Nice try, but system error 404: &ldquo;NO&rdquo; option not found!
+        </p>
+        <div class="prohibited-terms">
+          <strong>Terms &amp; Conditions:</strong><br />
+          No refunds, no returns, and strictly no excuses accepted under Birthday Laws! 📜🚫
+        </div>
+        <button type="button" id="prohibited-close-btn" class="primary-button">
+          Go Back 🥺
+        </button>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
   </body>
 </html>
